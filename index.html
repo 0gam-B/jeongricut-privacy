@@ -93,39 +93,63 @@
       <header>
         <p class="app-name">JeongriCut: Photo Cleanup</p>
         <h1>Privacy Policy</h1>
-        <p class="date">Last updated <time datetime="2026-11-24">November 24, 2026</time></p>
+        <p class="date">Last updated <time datetime="2026-12-09">December 9, 2026</time></p>
       </header>
 
       <section aria-labelledby="scope">
         <h2 id="scope">About this policy</h2>
-        <p>JeongriCut: Photo Cleanup is maintained by <a href="https://github.com/0gam-B">0gam-B</a>. This policy covers the Android app, package <code>app.mediacleanup</code>. JeongriCut runs without an account. The ad-free release builds include versions 0.6.5, 0.6.6, and 0.6.7. The advertising section describes builds with AdMob enabled.</p>
+        <p>JeongriCut: Photo Cleanup, also called 정리컷, is an Android photo and video organizer maintained by <a href="https://github.com/0gam-B">0gam-B</a>. This policy covers the Android app with package name <code>app.mediacleanup</code>. The app does not require a JeongriCut account. The advertising section applies to versions with Google AdMob enabled; versions built without advertising libraries do not request ads.</p>
         <p>Google Play manages app distribution and may process installation and app integrity information under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
       </section>
 
       <section aria-labelledby="media">
         <h2 id="media">Photos and videos</h2>
-        <p>With your Android permission, the app reads photos and videos, including their file names, dates, sizes, albums, and contents. It uses this information to suggest files to review, display previews, and compare duplicate or similar files. The media and analysis stay on your device.</p>
-        <p>Use Android Settings to change or revoke media access. On supported Android versions, you can grant access to selected items. Android confirms requests to move items to the trash or delete them. If you choose to open an item in another app, Android grants that app read access to the selected item.</p>
+        <p>With your Android permission, JeongriCut reads photos and videos, including their file names, dates, sizes, albums, favorite status, media references, and contents. It uses this information to suggest files to review, display previews, compare duplicate or similar files, group photos by theme, and check files before cleanup or restoration. These operations run on your device. JeongriCut does not upload your photos, videos, file names, or analysis and review results to us or include them in advertising requests.</p>
+        <p>Use Android Settings to change or revoke media access. On supported Android versions, you can grant access to selected photos and videos. Android confirms requests to move files to the trash, permanently delete them, or restore eligible files from the trash. If you choose to open a file in another app, Android gives that app read access to the selected file. That app handles it under its own privacy policy.</p>
       </section>
 
       <section aria-labelledby="storage">
-        <h2 id="storage">Local storage and reminders</h2>
-        <p>JeongriCut stores review progress, file references, Keep choices, and reminder settings in private app storage. These records help you resume a review and keep the same files from being suggested again. The app excludes its private data from Android backups and device transfers.</p>
-        <p>If you enable weekly reminders, the app checks your permitted media in the background on your device. The notification can show a count of new suggestions. In versions with a reminder size setting, you can choose the minimum total size of new files that triggers a reminder, and the notification can show that batch’s combined size. The app keeps a local record of suggestions it has already mentioned. Turn reminders off in JeongriCut Settings or manage notifications in Android Settings.</p>
-        <p>Review state and preferences are kept on the device until they are replaced or you clear app storage or uninstall JeongriCut. To clear them, open <strong>Android Settings &rarr; Apps &rarr; JeongriCut &rarr; Storage &rarr; Clear storage</strong>. Your photo and video files, Android trash, and any backups are managed separately.</p>
+        <h2 id="storage">Private on-device storage</h2>
+        <p>JeongriCut stores the following information in its private app storage:</p>
+        <ul>
+          <li><strong>Analysis cache:</strong> derived image features used to compare photos, theme classifications, media references, and file revision information. These records avoid repeating analysis of unchanged photos. The cache does not store original photos, thumbnails, file names, or filesystem paths. Before reuse, the app checks the cached records against currently accessible media and file revisions and removes records that no longer match. Version 0.7.0 limits the cache to 30,000 media entries.</li>
+          <li><strong>Review progress and gallery selections:</strong> file references, review decisions, selected files, and navigation information such as the current position, group, and sort order. These records let you continue a review or multiple-file selection after reopening the app. The app rechecks access and file revisions before restoring saved choices; changed or inaccessible files may need to be selected again.</li>
+          <li><strong>Kept-file protection:</strong> references to files you chose to keep, so they stay out of automatic cleanup suggestions. In Settings, you can remove this app protection from individual kept files or all kept files. Removing protection does not delete the files or change their Android favorite status.</li>
+          <li><strong>Cleanup and restoration records:</strong> up to 40 recent cleanup operations and 2,000 file references in total. Records can include file names, sizes, media types and references, file revision information, operation dates, trash expiration information, and restoration status. The app also stores pending request details and approval or completion records so it can finish recording an Android-approved operation after an interruption. These records do not contain copies of your media. A history entry does not guarantee restoration: the app checks the file's current access, identity, revision, and trash state before offering it for restore. Permanently deleted files cannot be restored by JeongriCut.</li>
+          <li><strong>Settings and reminders:</strong> app preferences, reminder settings, and references to cleanup suggestions already included in reminders.</li>
+        </ul>
+        <p>The analysis cache and these private records are excluded from Android cloud backup and device transfer. They are not uploaded to us or included in advertising requests.</p>
+      </section>
+
+      <section aria-labelledby="retention">
+        <h2 id="retention">Retention and deletion</h2>
+        <p>These local records do not have a fixed retention period measured in days. They remain on the device until they are replaced, removed by the app's applicable limits or validation, cleared through the available app controls, or deleted when you clear app storage or uninstall JeongriCut. Older cleanup entries are removed as needed to stay within the history limits. Kept-file protection remains until you remove it or clear the app's data.</p>
+        <p>Changing media permission prevents the app from accessing files outside the new permission scope; it does not erase every previously stored history or preference record. To remove all of JeongriCut's private analysis cache, review progress, selections, protection records, history, and settings, open <strong>Android Settings → Apps → JeongriCut → Storage → Clear storage</strong>, or uninstall the app. Your photo and video files, Android trash, and any backups are managed separately. Clearing JeongriCut's local storage does not itself delete information already processed by Google or messages posted on GitHub; their controls and policies apply to that information.</p>
+      </section>
+
+      <section aria-labelledby="reminders">
+        <h2 id="reminders">Optional weekly reminders</h2>
+        <p>If you enable weekly reminders, JeongriCut checks your permitted media in the background on your device. You can choose the minimum total size of new cleanup suggestions that triggers a reminder. Notifications can show the number of new suggestions and their combined size; they do not include photo thumbnails or file names. Turn reminders off in JeongriCut Settings or manage notification permission in Android Settings.</p>
       </section>
 
       <section aria-labelledby="advertising">
         <h2 id="advertising">Advertising</h2>
-        <p>Ad-enabled builds can show a Google AdMob banner on the home screen or the cleanup result screen, depending on the app version. In those builds, the Google Mobile Ads SDK automatically collects and shares your IP address, app interactions, diagnostic information, and applicable device or account identifiers. Identifiers can include your Android advertising ID and app set ID. Google may use your IP address to estimate your approximate location.</p>
-        <p>The SDK uses this information for advertising, analytics, and fraud prevention. Google encrypts SDK data in transit. JeongriCut processes your photos, videos, and review records on the device. <a href="https://policies.google.com/privacy">Google Privacy Policy</a> &middot; <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a></p>
-        <p>Google’s User Messaging Platform checks which advertising privacy choices apply when an ad-enabled build opens. It can show a consent message where required. When <strong>Privacy choices</strong> appears in JeongriCut Settings, you can use it to review or change those choices. Where supported, you can reset or delete your advertising ID in Android Settings.</p>
+        <p>Ad-enabled versions can show a Google AdMob banner on the home screen or cleanup result screen, depending on the app version and configured ad units. When the Google Mobile Ads SDK is used, it automatically collects and shares data including:</p>
+        <ul>
+          <li>IP address, which Google may use to estimate your approximate location;</li>
+          <li>app interactions, such as app launches and interactions with ads;</li>
+          <li>crash logs and diagnostic information about app and SDK performance, such as launch time, hangs, and energy usage; and</li>
+          <li>applicable device or account identifiers, including the Android advertising ID and app set ID when available.</li>
+        </ul>
+        <p>Google uses this information for advertising, analytics, and fraud prevention and encrypts the SDK's transmitted data using TLS. Google's handling and retention of this information are governed by its policies. JeongriCut does not operate an advertising data server. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>, and <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads SDK data disclosures</a>.</p>
+        <p>Google's User Messaging Platform checks which advertising privacy choices apply when an ad-enabled build opens and can show a consent message where required. JeongriCut uses its permission-to-request-ads result before initializing the advertising SDK or requesting live ads. When <strong>Ad privacy choices</strong> appears in JeongriCut Settings, you can use it to review or change the available choices. Where supported, you can reset or delete your advertising ID in Android Settings.</p>
       </section>
 
       <section aria-labelledby="contact">
         <h2 id="contact">Privacy questions and requests</h2>
-        <p>Send a privacy question or request through the <a href="https://github.com/0gam-B/jeongricut-privacy/issues/new?title=Privacy%20question">JeongriCut contact page</a>. The contact page is public. Keep photos, file names, and personal details out of your post.</p>
-        <p>We use the message and public GitHub account name to respond. GitHub handles the submitted information and its retention under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+        <p>Send a privacy question or request through the <a href="https://github.com/0gam-B/jeongricut-privacy/issues/new?title=Privacy%20question">JeongriCut contact page</a>. This is the public GitHub issue page maintained by 0gam-B. Keep photos, file names, and personal details out of your post.</p>
+        <p>We use the message and your public GitHub account name to respond. GitHub handles the submitted information and its retention under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+        <p>The published policy is available at <a href="https://0gam-b.github.io/jeongricut-privacy/">https://0gam-b.github.io/jeongricut-privacy/</a>.</p>
       </section>
     </main>
   </body>
