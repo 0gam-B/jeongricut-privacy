@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="How JeongriCut: Photo Cleanup handles your media, app settings, and data in ad-enabled builds.">
+    <meta name="description" content="How JeongriCut: Photo Cleanup handles your media, encrypted Secret box, app settings, and data in ad-enabled builds.">
     <title>Privacy Policy | JeongriCut: Photo Cleanup</title>
     <style>
       :root {
@@ -105,16 +105,25 @@
       <section aria-labelledby="media">
         <h2 id="media">Photos and videos</h2>
         <p>With your Android permission, JeongriCut reads photos and videos, including their file names, dates, sizes, albums, favorite status, media references, and contents. It uses this information to suggest files to review, display previews, compare duplicate or similar files, group photos by theme, and check files before cleanup or restoration. These operations run on your device. JeongriCut does not upload your photos, videos, file names, or analysis and review results to us or include them in advertising requests.</p>
-        <p>Use Android Settings to change or revoke media access. On supported Android versions, you can grant access to selected photos and videos. Android confirms requests to move files to the trash, permanently delete them, or restore eligible files from the trash. If you choose to open a file in another app, Android gives that app read access to the selected file. That app handles it under its own privacy policy.</p>
+        <p>Use Android Settings to change or revoke media access. On supported Android versions, you can grant access to selected photos and videos. Android confirms requests to move files to the trash, permanently delete them, or restore eligible files from the trash. Outside Secret box, if you choose to open a file in another app, Android gives that app read access to the selected file. That app handles it under its own privacy policy. Secret box does not share its encrypted media with an external viewer.</p>
+      </section>
+
+      <section aria-labelledby="secret-box">
+        <h2 id="secret-box">Secret box</h2>
+        <p>Starting with version 0.8.0, you can choose to copy supported photos and videos into Secret box. It encrypts the selected media and its entry metadata, including file names, original media references, file revision information, integrity hashes, and original-deletion approval records. These encrypted files and records stay in the app's private no-backup storage on your device. The box is separate from ordinary cleanup suggestions, kept-file protection, and Android trash restoration.</p>
+        <p>The encryption key is protected by your chosen pattern and an on-device Android Keystore key. The app does not save your pattern in plaintext or send the pattern, keys, media, or entry metadata to us. It stores a local failed-attempt count and retry waiting period. There is no JeongriCut server for this content and no developer unlock key, master unlock, pattern reset, fingerprint fallback, device-password fallback, or account-based recovery. Anyone who knows the pattern and can use the box on your device can open it; the pattern is not proof of a person's identity.</p>
+        <p>Secret box locks and stops playback when you leave it or switch away from the app. Its viewer opens media inside JeongriCut and does not provide sharing, export, or an external-player fallback. No ads are displayed inside Secret box. The app does not include its media, file names, patterns, or keys in advertising requests.</p>
+        <p>Importing first creates an encrypted copy and verifies it. Removing the shared original is a separate request that requires Android approval after verification. If you cancel or approval is not confirmed, the original may remain outside the box. Other copies in galleries, trash, cloud services, or other devices are separate; importing into Secret box does not automatically lock or delete those copies.</p>
+        <p>Secret box provides no backup, device transfer, export, or recovery. Deleting a stored item, forgetting the pattern, clearing app storage, uninstalling JeongriCut, losing or damaging the device, or losing its encryption key can make the stored copy permanently unavailable. We cannot restore that copy for you. Deleting a box item does not delete an original that remains in shared storage. Ordinary eligible files in Android's trash may still be restored through cleanup history; Secret box items have no trash or restoration path.</p>
       </section>
 
       <section aria-labelledby="storage">
         <h2 id="storage">Private on-device storage</h2>
         <p>JeongriCut stores the following information in its private app storage:</p>
         <ul>
-          <li><strong>Analysis cache:</strong> derived image features used to compare photos, theme classifications, media references, and file revision information. These records avoid repeating analysis of unchanged photos. The cache does not store original photos, thumbnails, file names, or filesystem paths. Before reuse, the app checks the cached records against currently accessible media and file revisions and removes records that no longer match. Version 0.7.0 limits the cache to 30,000 media entries.</li>
+          <li><strong>Analysis cache:</strong> derived image features used to compare photos, theme classifications, media references, and file revision information. These records avoid repeating analysis of unchanged photos. The cache does not store original photos, thumbnails, file names, or filesystem paths. Before reuse, the app checks the cached records against currently accessible media and file revisions and removes records that no longer match. The cache is limited to 30,000 media entries.</li>
           <li><strong>Review progress and gallery selections:</strong> file references, review decisions, selected files, and navigation information such as the current position, group, and sort order. These records let you continue a review or multiple-file selection after reopening the app. The app rechecks access and file revisions before restoring saved choices; changed or inaccessible files may need to be selected again.</li>
-          <li><strong>Kept-file protection:</strong> references to files you chose to keep, so they stay out of automatic cleanup suggestions. In Settings, you can remove this app protection from individual kept files or all kept files. Removing protection does not delete the files or change their Android favorite status.</li>
+          <li><strong>Kept-file protection:</strong> references to files you chose to keep, so they stay out of automatic cleanup suggestions. In Settings, you can remove this app protection from individual kept files or all kept files. Removing protection does not delete the files or change their Android favorite status. This protection does not encrypt or lock those files; Secret box is a separate feature.</li>
           <li><strong>Cleanup and restoration records:</strong> up to 40 recent cleanup operations and 2,000 file references in total. Records can include file names, sizes, media types and references, file revision information, operation dates, trash expiration information, and restoration status. The app also stores pending request details and approval or completion records so it can finish recording an Android-approved operation after an interruption. These records do not contain copies of your media. A history entry does not guarantee restoration: the app checks the file's current access, identity, revision, and trash state before offering it for restore. Permanently deleted files cannot be restored by JeongriCut.</li>
           <li><strong>Settings and reminders:</strong> app preferences, reminder settings, and references to cleanup suggestions already included in reminders.</li>
         </ul>
@@ -124,7 +133,7 @@
       <section aria-labelledby="retention">
         <h2 id="retention">Retention and deletion</h2>
         <p>These local records do not have a fixed retention period measured in days. They remain on the device until they are replaced, removed by the app's applicable limits or validation, cleared through the available app controls, or deleted when you clear app storage or uninstall JeongriCut. Older cleanup entries are removed as needed to stay within the history limits. Kept-file protection remains until you remove it or clear the app's data.</p>
-        <p>Changing media permission prevents the app from accessing files outside the new permission scope; it does not erase every previously stored history or preference record. To remove all of JeongriCut's private analysis cache, review progress, selections, protection records, history, and settings, open <strong>Android Settings → Apps → JeongriCut → Storage → Clear storage</strong>, or uninstall the app. Your photo and video files, Android trash, and any backups are managed separately. Clearing JeongriCut's local storage does not itself delete information already processed by Google or messages posted on GitHub; their controls and policies apply to that information.</p>
+        <p>Changing media permission prevents the app from accessing shared files outside the new permission scope; it does not erase every previously stored history or preference record or the encrypted copies already imported into Secret box. To remove all of JeongriCut's private analysis cache, review progress, selections, protection records, history, settings, and Secret box files, open <strong>Android Settings → Apps → JeongriCut → Storage → Clear storage</strong>, or uninstall the app. <strong>Clearing storage or uninstalling also removes the Secret box copies, which JeongriCut cannot recover.</strong> Photos and videos remaining in shared device storage, Android trash, and copies in other services are managed separately. Clearing JeongriCut's local storage does not itself delete information already processed by Google or messages posted on GitHub; their controls and policies apply to that information.</p>
       </section>
 
       <section aria-labelledby="reminders">
@@ -134,7 +143,7 @@
 
       <section aria-labelledby="advertising">
         <h2 id="advertising">Advertising</h2>
-        <p>Ad-enabled versions can show a Google AdMob banner on the home screen or cleanup result screen, depending on the app version and configured ad units. When the Google Mobile Ads SDK is used, it automatically collects and shares data including:</p>
+        <p>Ad-enabled versions can show a Google AdMob banner on the home screen or cleanup result screen, depending on the app version and configured ad units. Secret box has no ad placement. When the Google Mobile Ads SDK is used, it automatically collects and shares data including:</p>
         <ul>
           <li>IP address, which Google may use to estimate your approximate location;</li>
           <li>app interactions, such as app launches and interactions with ads;</li>
@@ -149,7 +158,7 @@
         <h2 id="contact">Privacy questions and requests</h2>
         <p>Send a privacy question or request through the <a href="https://github.com/0gam-B/jeongricut-privacy/issues/new?title=Privacy%20question">JeongriCut contact page</a>. This is the public GitHub issue page maintained by 0gam-B. Keep photos, file names, and personal details out of your post.</p>
         <p>We use the message and your public GitHub account name to respond. GitHub handles the submitted information and its retention under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
-        <p>The published policy is available at <a href="https://0gam-b.github.io/jeongricut-privacy/">https://0gam-b.github.io/jeongricut-privacy/</a>.</p>
+        <p>The public policy address is <a href="https://0gam-b.github.io/jeongricut-privacy/">https://0gam-b.github.io/jeongricut-privacy/</a>.</p>
       </section>
     </main>
   </body>
